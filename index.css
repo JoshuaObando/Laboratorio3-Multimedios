@@ -1,0 +1,52 @@
+* {
+  box-sizing: border-box;
+}
+
+.container{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    "A B C"
+    "D D D";
+  gap: 10px;
+  height: 100vh;
+  padding: 20px;
+}
+
+/* ÁREAS */
+.A { grid-area: A; }
+.B { grid-area: B; }
+.C { grid-area: C; }
+.D { grid-area: D; }
+
+/* Computadora */
+.box {
+  background: white;
+  border: 2px solid black;
+  display: flex;              
+  justify-content: center;
+  align-items: center;
+}
+
+/* TABLET */
+@media(640px <= width < 1024px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "A D"
+      "B C";
+  }
+}
+
+/* CELULAR */
+@media(width < 640px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "A"
+      "B"
+      "C"
+      "D";
+  }
+}
+
